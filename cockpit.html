@@ -1016,10 +1016,10 @@ function contactFeedback(event){
 }
 document.addEventListener('pointerdown',contactFeedback,{passive:true});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)contactFeedback(e)});
 
-document.addEventListener('click',e=>{if(e.target.closest('[data-vehicle-page]'))location.href='织势-车辆-织境.html'});if(location.hash==='#media')openPanel('media');
+document.addEventListener('click',e=>{if(e.target.closest('[data-vehicle-page]'))location.href='vehicle.html'});if(location.hash==='#media')openPanel('media');
 </script>
 <script id="zhishi-navigation">(()=>{
- const routes={home:'织势-HMI.html',vehicle:'织势-车辆-织境.html',game:'织势-充电织云.html'};
+ const routes={home:'cockpit.html',vehicle:'vehicle.html',game:'charging.html'};
  const embedded=parent!==window;
  if(embedded){const ready=()=>parent.postMessage({type:'zhishi-page-ready'},'*');if(document.querySelector('.car-stage')){if(['ready','fallback'].includes(document.querySelector('.car-stage').dataset.model))ready();else{window.addEventListener('zhishi-model-ready',ready,{once:true});window.addEventListener('zhishi-model-error',ready,{once:true});}}else ready();}
  function navigate(screen,hash=''){
@@ -1070,7 +1070,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-vehicle-page]')
  function showDrawer(trigger){const sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim');if(sheet){const material=getComputedStyle(sheet);for(const property of ['backgroundImage','backgroundColor','borderColor','boxShadow','backdropFilter','webkitBackdropFilter','animation'])drawer.style[property]=material[property];}if(scrim){const backdrop=getComputedStyle(scrim);shade.style.background=backdrop.background;shade.style.backdropFilter=backdrop.backdropFilter;shade.style.webkitBackdropFilter=backdrop.webkitBackdropFilter;}if(typeof closePanel==='function')closePanel();if(typeof closeSheet==='function')closeSheet();lastFocus=trigger||document.activeElement;previousActive=root.querySelector('.dock-item.active');root.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('active',b.dataset.open==='apps'));allApps();drawer.hidden=false;shade.hidden=false;root.classList.add('app-center-open');close.focus({preventScroll:true})}
  close.onclick=()=>closeDrawer();shade.onclick=()=>closeDrawer();back.onclick=allApps;
  document.addEventListener('click',e=>{const b=e.target.closest('[data-open="apps"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();showDrawer(b)},true);
- function route(screen,hash=''){closeDrawer(false);if(window.zhishiNavigate)window.zhishiNavigate(screen,hash);else location.href=({home:'织势-HMI.html',vehicle:'织势-车辆-织境.html',game:'织势-充电织云.html'})[screen]+hash}
+ function route(screen,hash=''){closeDrawer(false);if(window.zhishiNavigate)window.zhishiNavigate(screen,hash);else location.href=({home:'cockpit.html',vehicle:'vehicle.html',game:'charging.html'})[screen]+hash}
  function panel(kind){closeDrawer(false);if(typeof openPanel==='function')openPanel(kind,lastFocus);else route('home','#app-'+kind)}
  const row=(a,b)=>'<div class="app-detail-meta"><span>'+a+'</span><strong>'+b+'</strong></div>';
  function renderDetail(id){const app=apps.find(a=>a[0]===id);heading.textContent=app[1];grid.hidden=true;detail.hidden=false;back.hidden=false;let html='';

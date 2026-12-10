@@ -355,7 +355,7 @@ document.addEventListener('pointerdown',contactFeedback,{passive:true});document
 
 
 
-function closeGameWindow(){if(new URLSearchParams(location.search).get('from')==='vehicle'){location.href='织势-车辆-织境.html';return;}closeHelp();$('chargingVisual')?.pauseAnimations();stage.hidden=true;$('popupShade').hidden=true;$('chargingHost').setAttribute('aria-hidden','false');$('resumeGame').textContent=nextAnchor?'继续织云':'打开织云小游戏';$('resumeGame').focus()}
+function closeGameWindow(){if(new URLSearchParams(location.search).get('from')==='vehicle'){location.href='vehicle.html';return;}closeHelp();$('chargingVisual')?.pauseAnimations();stage.hidden=true;$('popupShade').hidden=true;$('chargingHost').setAttribute('aria-hidden','false');$('resumeGame').textContent=nextAnchor?'继续织云':'打开织云小游戏';$('resumeGame').focus()}
 function resumeGameWindow(){stage.hidden=false;if(state.motion)$('chargingVisual')?.unpauseAnimations();$('popupShade').hidden=false;$('chargingHost').setAttribute('aria-hidden','true');resize();$('nextStep').focus()}
 $('closeGame').onclick=closeGameWindow;$('resumeGame').onclick=resumeGameWindow;
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||stage.hidden||$('helpPanel').classList.contains('open'))return;const nodes=[...stage.querySelectorAll('button,a')].filter(el=>el.getClientRects().length&&!el.disabled),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
@@ -363,7 +363,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||stage.hidden||$('helpP
 if(!state.motion)$('chargingVisual')?.pauseAnimations();
 const vehicleSoc=Number(new URLSearchParams(location.search).get('soc'));if(new URLSearchParams(location.search).get('from')==='vehicle'&&Number.isFinite(vehicleSoc)&&vehicleSoc>0&&vehicleSoc<=100){const minutes=Math.max(1,Math.round((100-vehicleSoc)*.75));document.querySelector('.card-value').firstChild.nodeValue=vehicleSoc;document.querySelector('.host-charge').firstChild.nodeValue=vehicleSoc;document.querySelector('.charge-meta span').textContent='预计剩余 '+minutes+' 分钟';document.querySelector('.host-status').textContent='直流快充 · 预计剩余 '+minutes+' 分钟';}
 </script><script id="zhishi-navigation">(()=>{
- const routes={home:'织势-HMI.html',vehicle:'织势-车辆-织境.html',game:'织势-充电织云.html'};
+ const routes={home:'cockpit.html',vehicle:'vehicle.html',game:'charging.html'};
  const embedded=parent!==window;
  if(embedded){const ready=()=>parent.postMessage({type:'zhishi-page-ready'},'*');if(document.querySelector('.car-stage')){if(['ready','fallback'].includes(document.querySelector('.car-stage').dataset.model))ready();else{window.addEventListener('zhishi-model-ready',ready,{once:true});window.addEventListener('zhishi-model-error',ready,{once:true});}}else ready();}
  function navigate(screen,hash=''){
